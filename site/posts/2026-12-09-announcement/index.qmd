@@ -1,0 +1,114 @@
+---
+title: "TODO: title"
+date: 2026-12-09
+categories: [Kick-off]
+author: "Florence Bockting"
+draft: true
+---
+
+From January 2027 to March 2028, I am an Institute for Research Software
+Fellow. In my Fellowship project, I work on reproducible analysis reports for
+the [International RSE Survey](https://github.com/softwaresaved/RSE_survey_longitudinal).
+The project has just started, and there is no ready-made plan yet. Below I
+describe the problem, my goal, and the first steps.
+
+## Why this project
+
+Earlier this year, I volunteered to analyse the 2026 survey data for NordicRSE.
+I got a CSV file with the anonymised raw data. At that point, several things
+were not clear to me:
+
+- the structure of the survey;
+- which questions exist for which countries;
+- the answer format;
+- which questions are filter questions (questions that only appear after a
+  specific answer to another question);
+- which data to clean, for example unfinished surveys.
+
+It was also unclear how to harmonise questions across years, or questions whose
+answer format changed.
+
+I was not the only one with this problem. People from de-RSE had the same
+questions when they analysed the data for their purpose. Someone from SA RSE
+told me that they do not have the resources to analyse the data. For the Nordic
+countries, the work resulted in a
+[blog post on the Nordic analysis](https://nordic-rse.org/blog/rse-survey-analysis/),
+together with Samantha Wittke, and a
+[Quarto book](https://nordic-rse.org/rse-survey-2026/) with one chapter per
+survey question.
+
+From this experience, I see three reasons for a shared approach:
+
+- Consistency: as an RSE community, we need one common preprocessing pipeline.
+  Country-specific statements should build on a common pre-analysis.
+- Equity: not every community has the same resources (time, people, and
+  knowledge). Some communities cannot afford the analysis, although the results
+  would be interesting for them.
+- Policy: RSE is still a new role, and in many countries it is not an
+  established career path. RSE communities advocate for RSE and work towards
+  policy decisions and national structures. For this, they need evidence that
+  strengthens their reports.
+
+Some examples of this policy work: de-RSE aims for a
+[national centre for research software](https://de-rse.org/en/aims.html), and
+the FutuRSI project builds a prototype. In the Nordics, a potential future
+Nordic-RSE institute is under discussion. In the
+[2026 Nordic analysis](https://nordic-rse.org/blog/rse-survey-analysis/), 71.7%
+of the respondents chose advocacy towards politicians and decision makers as a
+task for it. In Switzerland, the [rse.swiss association](https://rse.swiss/association/)
+was founded on 31 August 2026.
+
+The [RSE Survey dashboard](https://rse-survey.soton.ac.uk/superset/dashboard/RSE_survey/)
+is a great tool for first impressions, and it filters by country and year.
+However, it does not give me a report for a specific set of questions that I
+can adapt and attach to a policy document.
+
+## What I plan
+
+My goal is to add a downloadable report to the existing dashboard. By the end
+of 2027, users can then generate a reproducible, citable report for their
+questions, countries, and years of interest. The report extends the work of the
+dashboard and does not replace it.
+
+The main steps are:
+
+1. Talk with the dashboard team and the survey team about how to integrate the
+   tools.
+2. Find out who uses the survey data, and for what.
+3. Build a shared preprocessing pipeline, with a data documentation report that
+   explains the harmonisation and filtering rules.
+4. Build the report itself, with uncertainty information for small samples and
+   a ready-made pipeline for free-text answers.
+5. Test the report in a pilot with one country community.
+
+For the next survey wave, the same pipeline then makes the analysis much easier.
+The [roadmap](../../roadmap.qmd) shows the dates of each step, together with
+CW27 (Cambridge, 20 to 22 April 2027), the Nordic RSE Conference 2027 (Tartu,
+15 to 16 June 2027), and RSECon27 (September 2027).
+
+<!-- TODO: what do you do at these events (attend, present, run a session)? -->
+
+## What comes next
+
+My first step is a needs analysis. I plan an online brainstorming session with
+members of RSE communities around the world about which features such a report
+needs. I will call for participation once I have done the pre-work. If you want
+to take part or help organise it, please reach out to me.
+
+I am also looking for someone with a background in qualitative data analysis to
+help with the free-text answers. I offer co-authorship.
+
+I will post updates on the [project blog](../../blog.qmd) at regular points.
+The next update comes before CW27 in April 2027.
+
+## How to follow and get in touch
+
+If you had similar ideas, have comments, or are interested in the work, follow
+the [project website](../../index.qmd). The
+[get involved](../../get-involved.qmd) page lists how to reach me:
+
+- [LinkedIn](https://www.linkedin.com/in/florence-b-3a4037321/)
+- [Email](mailto:florence.bockting@aalto.fi)
+- [Bluesky](https://bsky.app/profile/florencebockting.bsky.social)
+
+<!-- TODO: link to the interest form (name and email, how to be involved, community or country, comment), once it exists. -->

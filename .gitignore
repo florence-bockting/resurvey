@@ -1,0 +1,21 @@
+# Context files for agent sessions
+CLAUDE.md
+project-management/resources.md
+.claude/
+
+# Internal plan with stakeholder details
+project-management/plan.md
+
+# Survey data
+data/
+*.csv
+
+# Quarto output
+_site/
+.quarto/
+
+**/*.quarto_ipynb
+
+
+# Outreach drafts (not public)
+outreach/

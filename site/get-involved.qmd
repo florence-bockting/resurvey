@@ -1,0 +1,29 @@
+---
+title: "Get involved"
+description: "This project has just started. If you had similar ideas, have
+comments, or are interested in the work, follow the project. I will post
+updates at regular points."
+---
+
+## Reach out to me
+
+Would you like to participate or collaborate, or do you simply have questions
+or comments? Please reach out to me. I would love to hear from you!
+
+- [LinkedIn](https://www.linkedin.com/in/florence-b-3a4037321/)
+- [Email](mailto:florence.bockting@aalto.fi)
+- [Bluesky](https://bsky.app/profile/florencebockting.bsky.social)
+
+## Next step: needs analysis
+
+The first step is to find out who uses the survey data, and for what. I will
+call for participation once I have done the pre-work.
+
+::: {.ask-card}
+
+## Help with free-text answers
+
+I am looking for someone with a background in qualitative data analysis to help
+with the analysis of free-text answers.
+
+:::

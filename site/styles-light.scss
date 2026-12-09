@@ -1,0 +1,33 @@
+/*-- scss:defaults --*/
+// Light palette: ink blue on a cool survey-form grey, one highlighter yellow.
+$web-font-path: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap";
+$font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+$headings-font-family: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+$font-size-root: 17px;
+$line-height-base: 1.65;
+
+$body-bg: #f4f6f9;
+$body-color: #14223b;
+$primary: #1f4fb2;
+$link-color: #1f4fb2;
+$code-color: #14223b;
+$navbar-bg: #f4f6f9;
+$navbar-fg: #14223b;
+$navbar-hl: #1f4fb2;
+$footer-bg: #f4f6f9;
+$footer-fg: #4a5872;
+$table-border-color: #d5dce6;
+
+/*-- scss:rules --*/
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #14223b;
+  --muted: #4a5872;
+  --line: #d5dce6;
+  --accent: #1f4fb2;
+  --on-accent: #ffffff;
+  --mark: #ffe45c;
+  --mark-ink: #14223b;
+}

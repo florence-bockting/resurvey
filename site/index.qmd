@@ -1,0 +1,142 @@
+---
+title: "Reproducible reports for the International RSE Survey"
+# TODO: final title
+title-block-style: none
+body-classes: home
+---
+
+::::::: {.home-wrap .column-page}
+
+:::::: {.hero}
+
+::::: {.hero-text}
+
+[Institute for Research Software Fellowship 2027 · January 2027 to March 2028]{.eyebrow}
+
+# Reproducible reports for the International RSE Survey
+
+::: {.lead}
+This project adds a [downloadable, reproducible, and citable report]{.mark} to
+the existing
+[dashboard](https://rse-survey.soton.ac.uk/superset/dashboard/RSE_survey/).
+By the end of 2027, users can generate the report for their questions,
+countries, and years of interest.
+:::
+
+::: {.actions}
+[Get involved](get-involved.qmd){.btn .btn-primary}
+[Read the roadmap](roadmap.qmd){.btn .btn-outline-primary}
+:::
+
+:::::
+
+::::: {.waves aria-label="Survey waves"}
+
+[Survey waves]{.eyebrow}
+
+```{=html}
+<ol>
+  <li><span class="year">2016</span><span class="note">UK only</span></li>
+  <li><span class="year">2017</span><span class="note">UK plus five countries</span></li>
+  <li><span class="year">2018</span><span class="note">One survey for all countries</span></li>
+  <li><span class="year">2022</span><span class="note">Fourth wave</span></li>
+  <li><span class="year">2026</span><span class="note">Over 950 respondents from 55 countries</span></li>
+  <li class="next"><span class="year">Next</span><span class="note">Reproducible analysis reports</span></li>
+</ol>
+```
+
+:::::
+
+::::::
+
+## Fellowship context
+
+::: {.wide}
+On this website, I present my 2027 Fellowship project with the
+[Institute for Research Software](https://www.software.ac.uk). Here I 
+introduce the idea, report on its progress and share results and upcoming
+events.
+:::
+
+## Why this project
+
+::: {.wide}
+The [International RSE Survey](https://github.com/softwaresaved/RSE_survey_longitudinal)
+gives RSE communities data about their members. In 2026, 55 countries took
+part, and the questionnaire became correspondingly complex. The existing 
+[dashboard](https://rse-survey.soton.ac.uk/superset/dashboard/RSE_survey/)
+already supports visual exploration. However, an RSE community that wants a
+question-by-question analysis must do it on its own. This takes resources and
+makes standardisation harder.
+:::
+
+:::: {.why-grid}
+
+::: {}
+### One common preprocessing
+
+Statements about a country should build on one common preprocessing pipeline,
+with clear rules for data cleaning and for harmonising questions across years.
+:::
+
+::: {}
+### Different resources
+
+Some communities would find the analysis very interesting but cannot afford
+it. They lack time, people, or knowledge.
+:::
+
+::: {}
+### Evidence for policy work
+
+RSE is still a new role, and in many countries it is not an established career
+path. RSE communities advocate for the role and work towards national
+structures. This work requires evidence.
+:::
+
+::::
+
+## What I plan
+
+::: {.wide}
+The [RSE Survey dashboard](https://rse-survey.soton.ac.uk/superset/dashboard/RSE_survey/)
+provides an initial prototype, which this project develops further.
+:::
+
+:::: {.steps}
+
+::: {}
+### Integrated with the dashboard
+
+An additional feature of the dashboard, not a standalone tool.
+:::
+
+::: {}
+### Shared preprocessing
+
+Rules for data cleaning, filter questions, and harmonising questions across
+years, documented in a data report.
+:::
+
+::: {.result}
+### Your report
+
+Your questions, countries, and years, with uncertainty information for small
+samples and an analysis of free-text answers. Reproducible and citable.
+:::
+
+::::
+
+::: {.wide}
+Next to the report, the project includes among others:
+
+- A pilot with at least one RSE community.
+- Tested, online training material on how to add custom analysis types into the
+pipeline.
+- A pipeline that the next survey wave can reuse, which makes its analysis much
+  easier.
+
+The [roadmap](roadmap.qmd) shows the milestones and dates.
+:::
+
+:::::::

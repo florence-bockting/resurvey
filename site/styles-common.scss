@@ -1,0 +1,584 @@
+/*-- scss:rules --*/
+// Shared rules for both themes. Colours come from the tokens in styles-light.scss and styles-dark.scss.
+// Layout concept: a survey read as data, from the waves on the left of time to your report on the right.
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1, h2, h3, .navbar-title {
+  font-family: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-top: 3.5rem;
+  border-bottom: none;
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+  font-size: 0.88em;
+}
+
+mark,
+.mark {
+  background: var(--mark);
+  color: var(--mark-ink);
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+// Navbar: wordmark and a single hairline
+.navbar {
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar-title {
+  font-size: 1.15rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+// Buttons
+.btn {
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+}
+
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-outline-primary {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-outline-primary:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+// Home: one wide column; running text keeps a readable measure
+.home #title-block-header {
+  display: none;
+}
+
+.home-wrap section > p,
+.home-wrap section > ul {
+  max-width: 65ch;
+}
+
+// Opt out of the measure: wrap the text in ::: {.wide}
+.home-wrap .wide > p,
+.home-wrap .wide > ul {
+  max-width: none;
+}
+
+// Home: hero with the survey waves beside it
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  padding-block: 2.5rem 1rem;
+}
+
+.hero-text {
+  min-width: 0;
+
+  h1 {
+    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+    line-height: 1.05;
+    margin: 0 0 1.25rem;
+  }
+
+  .lead {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--ink);
+
+    strong {
+      font-weight: 600;
+    }
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+
+    p {
+      display: contents;
+    }
+
+    .btn {
+      margin: 0;
+    }
+  }
+}
+
+.waves {
+  min-width: 0;
+  border-left: 2px solid var(--line);
+  padding-left: 1.5rem;
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 6px);
+    top: 0.55em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--muted);
+  }
+
+  .year {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  li.next::before {
+    background: var(--mark);
+    border-color: var(--mark);
+  }
+
+  li.next .year {
+    background: var(--mark);
+    color: var(--mark-ink);
+    padding: 0 0.3em;
+    justify-self: start;
+    border-radius: 2px;
+  }
+}
+
+// Three arguments side by side
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+
+  > * {
+    min-width: 0;
+    border-top: 2px solid var(--ink);
+    padding-top: 0.9rem;
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
+}
+
+// From raw export to report: three real steps
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem 1.75rem;
+  counter-reset: step;
+
+  > * {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.25rem;
+    counter-increment: step;
+  }
+
+  > *::before {
+    content: "Step " counter(step);
+    display: block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  > .result {
+    border: 2px solid var(--accent);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+}
+
+// Starting point: three figures from the 2026 survey
+.figures {
+  margin: 1.25rem 0;
+
+  > p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+  }
+
+  > p > span {
+    display: grid;
+  }
+
+  .num {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .label {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}
+
+// Page titles on all other pages match the home hero
+#title-block-header {
+  margin-block: 2.5rem 2rem;
+
+  .title {
+    font-size: clamp(2.1rem, 4.5vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .description {
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+
+  .date,
+  .quarto-title-meta-contents {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Roadmap: Gantt chart in the site colours. Mermaid writes its own styles into the SVG, so these need !important.
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-block: 0 2rem;
+  overflow-x: auto;
+
+  svg {
+    min-width: 640px;
+    font-family: "IBM Plex Sans", system-ui, sans-serif !important;
+  }
+
+  svg .section0,
+  svg .section2 {
+    fill: var(--bg) !important;
+    opacity: 1 !important;
+  }
+
+  svg .section1,
+  svg .section3 {
+    fill: transparent !important;
+  }
+
+  svg .task,
+  svg [class*="task0"],
+  svg [class*="task1"],
+  svg [class*="task2"],
+  svg [class*="task3"] {
+    fill: var(--accent) !important;
+    stroke: var(--accent) !important;
+  }
+
+  svg [class*="taskText"]:not([class*="Outside"]) {
+    fill: var(--on-accent) !important;
+  }
+
+  svg [class*="taskTextOutside"],
+  svg [class*="sectionTitle"],
+  svg .grid .tick text {
+    fill: var(--ink) !important;
+  }
+
+  svg .milestone {
+    fill: var(--mark) !important;
+    stroke: var(--mark-ink) !important;
+  }
+
+  svg .grid .tick line,
+  svg .grid path {
+    stroke: var(--line) !important;
+  }
+
+  svg .today {
+    stroke: var(--muted) !important;
+    stroke-dasharray: 4 3;
+  }
+}
+
+// Tables (roadmap)
+table {
+  font-variant-numeric: tabular-nums;
+  margin-top: 1rem;
+
+  thead th {
+    border-bottom: 2px solid var(--ink) !important;
+    font-weight: 600;
+  }
+
+  td {
+    border-color: var(--line) !important;
+    vertical-align: top;
+  }
+
+  td:first-child {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+}
+
+// Get involved: the one specific request
+.ask-card {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-block: 2.5rem;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Blog listing: one card per post, in the same style as the home page cards
+.quarto-listing {
+  .quarto-post {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line) !important;
+    border-left: 4px solid var(--accent) !important;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--accent) !important;
+    }
+  }
+
+  .quarto-post .metadata {
+    padding: 0;
+
+    a {
+      display: flex;
+      gap: 1rem;
+      text-decoration: none;
+    }
+  }
+
+  .listing-title {
+    font-family: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .listing-description {
+    color: var(--muted);
+  }
+
+  // Category as a label in the upper right corner of the card
+  .quarto-post {
+    position: relative;
+  }
+
+  .listing-title {
+    padding-right: 7rem;
+  }
+
+  .listing-categories {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    margin: 0;
+  }
+
+  .listing-category {
+    background: var(--mark) !important;
+    color: var(--mark-ink) !important;
+    border: none !important;
+    border-radius: 4px;
+    padding: 0.15rem 0.55rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .listing-date,
+  .listing-reading-time {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+}
+
+.nav-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .why-grid,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+// About: profile photo, same look as on florence-bockting.github.io
+.about-photo {
+  float: right;
+  width: 180px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0 0 1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 576px) {
+  .about-photo {
+    float: none;
+    display: block;
+    width: 140px;
+    margin: 0 0 1rem;
+  }
+}
+
+// Blog page: placeholder until the first post exists.
+.coming-soon {
+  background: var(--surface);
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  margin-block: 2rem;
+  text-align: center;
+
+  h2 {
+    margin-top: 0;
+    border-bottom: none;
+  }
+
+  .coming-soon-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+
+    p {
+      display: contents;
+    }
+  }
+}
+
+main:has(.quarto-post) .coming-soon {
+  display: none;
+}
+
+main:has(.coming-soon) .listing-no-matching {
+  display: none !important;
+}

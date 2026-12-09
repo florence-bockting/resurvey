@@ -1,0 +1,32 @@
+---
+title: "About"
+---
+
+![](images/profile.jpg){.about-photo fig-alt="Florence Bockting"}
+
+Moi! I am Florence, a postdoc and research software engineer in the Bayesian
+Workflow Group at Aalto University in Finland. My focus is Bayesian modelling and expert
+prior elicitation. Broadly speaking, I study how to bring expert knowledge into
+Bayesian models. I build statistical software and contribute to open-source
+projects, in particular to [Stan](https://mc-stan.org) for Bayesian data
+analysis.
+
+## My connection to the International RSE Survey
+
+I am active in the NordicRSE community, where I helped analyse the 2026 survey
+data for the Nordic countries. For this, I developed a
+[reproducible analysis book](https://nordic-rse.org/rse-survey-2026/)
+([code](https://github.com/nordic-rse/rse-survey-2026/pull/15)). Together with
+Samantha Wittke, I also wrote a
+[blog post on the results for the Nordics](https://nordic-rse.org/blog/rse-survey-analysis/).
+In that work, I saw the challenges that RSE communities face when they analyse
+the survey data question by question.
+
+After this project, I wanted to take the idea further: a shared preprocessing
+and analysis pipeline that any RSE community can use, and a downloadable report
+next to the existing
+[dashboard](https://rse-survey.soton.ac.uk/superset/dashboard/RSE_survey/).
+This is where the idea for this Fellowship was born.
+
+Find out more about me and my work on
+[[my website](https://florence-bockting.github.io)]{.mark}.

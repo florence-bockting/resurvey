@@ -1,0 +1,34 @@
+project:
+  type: website
+
+website:
+  title: "RSE Survey Reports"
+  # site-url: TODO, needed for the RSS feed (for example https://florence-bockting.github.io/resurvey)
+  page-navigation: false
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: roadmap.qmd
+        text: Roadmap
+      - href: blog.qmd
+        text: Blog
+      - href: get-involved.qmd
+        text: Get involved
+      - href: about.qmd
+        text: About
+  page-footer:
+    left: "[Institute for Research Software](https://www.software.ac.uk) Fellowship 2027 · [Florence Bockting](https://florence-bockting.github.io)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles-light.scss, styles-common.scss]
+      dark: [cosmo, styles-dark.scss, styles-common.scss]
+    respect-user-color-scheme: true
+    grid:
+      body-width: 720px
+    mermaid:
+      theme: neutral
+    toc: false
+    email-obfuscation: javascript

@@ -1,0 +1,28 @@
+---
+title: "Blog"
+description: "Updates on the project."
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  fields: [date, title, description, reading-time, categories]
+  date-format: "D MMMM YYYY"
+  feed: true
+---
+
+<!-- Hidden by CSS once the first post is published. -->
+::: {.coming-soon}
+
+[Coming soon]{.eyebrow}
+
+## First post coming soon
+
+The first post explains the motivation and the plan of the project in more
+detail. Until then, the roadmap shows the milestones and dates.
+
+::: {.coming-soon-actions}
+[Read the roadmap](roadmap.qmd){.btn .btn-primary}
+[Get involved](get-involved.qmd){.btn .btn-outline-primary}
+:::
+
+:::

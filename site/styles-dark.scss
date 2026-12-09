@@ -1,0 +1,33 @@
+/*-- scss:defaults --*/
+// Dark palette: the same survey form at night; the highlighter stays the one bright spot.
+$web-font-path: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap";
+$font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+$headings-font-family: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+$font-size-root: 17px;
+$line-height-base: 1.65;
+
+$body-bg: #0f1626;
+$body-color: #e6ebf3;
+$primary: #8fb0ff;
+$link-color: #8fb0ff;
+$code-color: #e6ebf3;
+$navbar-bg: #0f1626;
+$navbar-fg: #e6ebf3;
+$navbar-hl: #8fb0ff;
+$footer-bg: #0f1626;
+$footer-fg: #a6b2c6;
+$table-border-color: #2a3550;
+
+/*-- scss:rules --*/
+:root {
+  --bg: #0f1626;
+  --surface: #172036;
+  --ink: #e6ebf3;
+  --muted: #a6b2c6;
+  --line: #2a3550;
+  --accent: #8fb0ff;
+  --on-accent: #0f1626;
+  --mark: #e8c93a;
+  --mark-ink: #0f1626;
+}

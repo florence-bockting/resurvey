@@ -1,0 +1,53 @@
+---
+title: "Roadmap"
+description: "The dates are a plan and can change. I will update this page when they do."
+---
+
+::: {.chart-card}
+
+```{mermaid}
+%%{init: {"gantt": {"leftPadding": 120}}}%%
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat %b %y
+
+    section Fellowship
+    Fellowship period            : 2027-01-01, 2028-03-31
+
+    section Events
+    CW27                         : milestone, 2027-04-20, 0d
+    Nordic RSE 2027              : milestone, 2027-06-15, 0d
+    RSECon27                     : milestone, 2027-09-15, 0d
+
+    section Work
+    Integration talks            : 2027-01-01, 2027-02-28
+    Needs analysis               : 2027-01-01, 2027-04-30
+    Shared pipeline              : 2027-01-01, 2027-06-30
+    Data report (draft)          : 2027-05-01, 2027-06-30
+    Repro-book                   : 2027-07-01, 2027-09-30
+    Pilot                        : 2027-07-01, 2027-09-30
+    Data report (final)          : 2027-10-01, 2027-12-31
+    Website                      : 2027-10-01, 2027-12-31
+    Handover                     : 2027-10-01, 2027-12-31
+    Release                      : milestone, 2027-12-31, 0d
+    User workshop                : 2028-02-01, 2028-02-29
+```
+
+:::
+
+| Date | Milestone | Output |
+| :-- | :-- | :-- |
+| December 2026 | Announce the project. | Blog post |
+| January to February 2027 | Talk with the dashboard team and the survey team about how to integrate the tools. | Integration plan, communication plan, agreement on the platform |
+| January to April 2027 | Needs analysis: who uses the survey data, and for what. | Written report, blog post |
+| January to June 2027 | Shared preprocessing pipeline, including the harmonisation of questions across years and the analysis of free-text answers. | Pipeline, first results |
+| June 2027 | Data documentation report, first draft. | Draft report |
+| July to September 2027 | Repro-book: report-ready analyses that users can adapt. | Repro-book (alpha) |
+| July to September 2027 | Pilot with one country community. | |
+| October to December 2027 | Data documentation report: harmonisation strategy, filtering, analysis, and other preprocessing rules. | Final report |
+| October to December 2027 | One website with the dashboard and the repro-book. | Website |
+| October to December 2027 | Handover for the next survey wave. | |
+| End of 2027 | Release of the tool. | Release on PyPI and conda-forge |
+| February 2028 | User workshop. | Workshop, online training material |
+
+Events: [CW27](https://www.software.ac.uk/collaborations-workshops) (Cambridge, 20 to 22 April 2027), [Nordic RSE Conference 2027](https://nordic-rse.org/nrse2027/) (Tartu, 15 to 16 June 2027), and RSECon27 (TBA, September 2027).
