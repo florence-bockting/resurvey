@@ -3,7 +3,7 @@ project:
 
 website:
   title: "RSE Survey Reports"
-  # site-url: TODO, needed for the RSS feed (for example https://florence-bockting.github.io/resurvey)
+  site-url: https://florence-bockting.github.io/resurvey
   page-navigation: false
   navbar:
     left:
