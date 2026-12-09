@@ -1,0 +1,86 @@
+[
+  {
+    "objectID": "index.html#fellowship-context",
+    "href": "index.html#fellowship-context",
+    "title": "Reproducible reports for the International RSE Survey",
+    "section": "Fellowship context",
+    "text": "Fellowship context\n\nOn this website, I present my 2027 Fellowship project with the Institute for Research Software. Here I introduce the idea, report on its progress and share results and upcoming events."
+  },
+  {
+    "objectID": "index.html#why-this-project",
+    "href": "index.html#why-this-project",
+    "title": "Reproducible reports for the International RSE Survey",
+    "section": "Why this project",
+    "text": "Why this project\n\nThe International RSE Survey gives RSE communities data about their members. In 2026, 55 countries took part, and the questionnaire became correspondingly complex. The existing dashboard already supports visual exploration. However, an RSE community that wants a question-by-question analysis must do it on its own. This takes resources and makes standardisation harder.\n\n\n\nOne common preprocessing\nStatements about a country should build on one common preprocessing pipeline, with clear rules for data cleaning and for harmonising questions across years.\n\n\nDifferent resources\nSome communities would find the analysis very interesting but cannot afford it. They lack time, people, or knowledge.\n\n\nEvidence for policy work\nRSE is still a new role, and in many countries it is not an established career path. RSE communities advocate for the role and work towards national structures. This work requires evidence."
+  },
+  {
+    "objectID": "index.html#what-i-plan",
+    "href": "index.html#what-i-plan",
+    "title": "Reproducible reports for the International RSE Survey",
+    "section": "What I plan",
+    "text": "What I plan\n\nThe RSE Survey dashboard provides an initial prototype, which this project develops further.\n\n\n\nIntegrated with the dashboard\nAn additional feature of the dashboard, not a standalone tool.\n\n\nShared preprocessing\nRules for data cleaning, filter questions, and harmonising questions across years, documented in a data report.\n\n\nYour report\nYour questions, countries, and years, with uncertainty information for small samples and an analysis of free-text answers. Reproducible and citable.\n\n\n\nNext to the report, the project includes among others:\n\nA pilot with at least one RSE community.\nTested, online training material on how to add custom analysis types into the pipeline.\nA pipeline that the next survey wave can reuse, which makes its analysis much easier.\n\nThe roadmap shows the milestones and dates."
+  },
+  {
+    "objectID": "roadmap.html",
+    "href": "roadmap.html",
+    "title": "Roadmap",
+    "section": "",
+    "text": "%%{init: {\"gantt\": {\"leftPadding\": 120}}}%%\ngantt\n    dateFormat YYYY-MM-DD\n    axisFormat %b %y\n\n    section Fellowship\n    Fellowship period            : 2027-01-01, 2028-03-31\n\n    section Events\n    CW27                         : milestone, 2027-04-20, 0d\n    Nordic RSE 2027              : milestone, 2027-06-15, 0d\n    RSECon27                     : milestone, 2027-09-15, 0d\n\n    section Work\n    Integration talks            : 2027-01-01, 2027-02-28\n    Needs analysis               : 2027-01-01, 2027-04-30\n    Shared pipeline              : 2027-01-01, 2027-06-30\n    Data report (draft)          : 2027-05-01, 2027-06-30\n    Repro-book                   : 2027-07-01, 2027-09-30\n    Pilot                        : 2027-07-01, 2027-09-30\n    Data report (final)          : 2027-10-01, 2027-12-31\n    Website                      : 2027-10-01, 2027-12-31\n    Handover                     : 2027-10-01, 2027-12-31\n    Release                      : milestone, 2027-12-31, 0d\n    User workshop                : 2028-02-01, 2028-02-29\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDate\nMilestone\nOutput\n\n\n\n\nDecember 2026\nAnnounce the project.\nBlog post\n\n\nJanuary to February 2027\nTalk with the dashboard team and the survey team about how to integrate the tools.\nIntegration plan, communication plan, agreement on the platform\n\n\nJanuary to April 2027\nNeeds analysis: who uses the survey data, and for what.\nWritten report, blog post\n\n\nJanuary to June 2027\nShared preprocessing pipeline, including the harmonisation of questions across years and the analysis of free-text answers.\nPipeline, first results\n\n\nJune 2027\nData documentation report, first draft.\nDraft report\n\n\nJuly to September 2027\nRepro-book: report-ready analyses that users can adapt.\nRepro-book (alpha)\n\n\nJuly to September 2027\nPilot with one country community.\n\n\n\nOctober to December 2027\nData documentation report: harmonisation strategy, filtering, analysis, and other preprocessing rules.\nFinal report\n\n\nOctober to December 2027\nOne website with the dashboard and the repro-book.\nWebsite\n\n\nOctober to December 2027\nHandover for the next survey wave.\n\n\n\nEnd of 2027\nRelease of the tool.\nRelease on PyPI and conda-forge\n\n\nFebruary 2028\nUser workshop.\nWorkshop, online training material\n\n\n\nEvents: CW27 (Cambridge, 20 to 22 April 2027), Nordic RSE Conference 2027 (Tartu, 15 to 16 June 2027), and RSECon27 (TBA, September 2027)."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Moi! I am Florence, a postdoc and research software engineer in the Bayesian Workflow Group at Aalto University in Finland. My focus is Bayesian modelling and expert prior elicitation. Broadly speaking, I study how to bring expert knowledge into Bayesian models. I build statistical software and contribute to open-source projects, in particular to Stan for Bayesian data analysis."
+  },
+  {
+    "objectID": "about.html#my-connection-to-the-international-rse-survey",
+    "href": "about.html#my-connection-to-the-international-rse-survey",
+    "title": "About",
+    "section": "My connection to the International RSE Survey",
+    "text": "My connection to the International RSE Survey\nI am active in the NordicRSE community, where I helped analyse the 2026 survey data for the Nordic countries. For this, I developed a reproducible analysis book (code). Together with Samantha Wittke, I also wrote a blog post on the results for the Nordics. In that work, I saw the challenges that RSE communities face when they analyse the survey data question by question.\nAfter this project, I wanted to take the idea further: a shared preprocessing and analysis pipeline that any RSE community can use, and a downloadable report next to the existing dashboard. This is where the idea for this Fellowship was born.\nFind out more about me and my work on my website."
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "Coming soon\n\n\nThe first post explains the motivation and the plan of the project in more detail. Until then, the roadmap shows the milestones and dates.\n\nRead the roadmap Get involved"
+  },
+  {
+    "objectID": "blog.html#first-post-coming-soon",
+    "href": "blog.html#first-post-coming-soon",
+    "title": "Blog",
+    "section": "",
+    "text": "The first post explains the motivation and the plan of the project in more detail. Until then, the roadmap shows the milestones and dates.\n\nRead the roadmap Get involved"
+  },
+  {
+    "objectID": "get-involved.html",
+    "href": "get-involved.html",
+    "title": "Get involved",
+    "section": "",
+    "text": "Would you like to participate or collaborate, or do you simply have questions or comments? Please reach out to me. I would love to hear from you!\n\nLinkedIn\nEmail (florence.bockting at aalto dot fi)\nBluesky"
+  },
+  {
+    "objectID": "get-involved.html#reach-out-to-me",
+    "href": "get-involved.html#reach-out-to-me",
+    "title": "Get involved",
+    "section": "",
+    "text": "Would you like to participate or collaborate, or do you simply have questions or comments? Please reach out to me. I would love to hear from you!\n\nLinkedIn\nEmail (florence.bockting at aalto dot fi)\nBluesky"
+  },
+  {
+    "objectID": "get-involved.html#next-step-needs-analysis",
+    "href": "get-involved.html#next-step-needs-analysis",
+    "title": "Get involved",
+    "section": "Next step: needs analysis",
+    "text": "Next step: needs analysis\nThe first step is to find out who uses the survey data, and for what. I will call for participation once I have done the pre-work."
+  },
+  {
+    "objectID": "get-involved.html#help-with-free-text-answers",
+    "href": "get-involved.html#help-with-free-text-answers",
+    "title": "Get involved",
+    "section": "Help with free-text answers",
+    "text": "Help with free-text answers\nI am looking for someone with a background in qualitative data analysis to help with the analysis of free-text answers."
+  }
+]
