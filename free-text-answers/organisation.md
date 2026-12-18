@@ -1,5 +1,6 @@
 ## Goals for next meeting
 
+- next meeting time: 2026-12-28, 14 UTC, via Zoom (link in slack)
 - work into the topic of free-text analysis (e.g., try out BERTopic, read some
 tutorials etc.)
 - create a first notebooks (e.g., using quarto with first code examples using
