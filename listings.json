@@ -1,6 +1,8 @@
 [
   {
     "listing": "/blog.html",
-    "items": []
+    "items": [
+      "/posts/2026-12-22-announcement/index.html"
+    ]
   }
 ]
