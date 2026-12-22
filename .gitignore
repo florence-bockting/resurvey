@@ -19,3 +19,5 @@ _site/
 
 # Outreach drafts (not public)
 outreach/
+
+/.quarto/

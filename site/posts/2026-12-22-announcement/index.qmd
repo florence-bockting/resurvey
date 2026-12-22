@@ -1,0 +1,162 @@
+---
+title: "Starting my Fellowship: a reproducible analysis book for the International RSE Survey"
+author: Florence Bockting
+date: 2026-12-22
+description: >-
+  From January 2027 to March 2028, I am an active Fellow of the Institute for
+  Research Software. In this first blog post, I would like to introduce the
+  project I will work on during my Fellowship: a reproducible and modular
+  analysis book for the International RSE Survey that RSE communities worldwide
+  can use to analyse their survey data. I explain where the idea comes from,
+  share my initial plan, and hope to create some awareness for the project.
+categories: [Fellowship, RSE survey, reproducibility]
+draft: false
+aliases:
+  - /posts/2026-12-09-announcement/
+---
+
+::: {.callout-note title="Contents"}
+- [Where it all started](#where-it-all-started)
+- [Why an analysis book next to the dashboard?](#why-an-analysis-book-next-to-the-dashboard)
+- [What it is all about](#what-it-is-all-about)
+- [The need for a community](#the-need-for-a-community)
+- [Where to go from here](#where-to-go-from-here)
+- [Want to join?](#want-to-join)
+:::
+
+## Where it all started
+
+[A report for the Nordics turned into the idea of a shared workflow.]{.summary}
+
+Earlier this year, I volunteered to analyse the data of the International RSE
+Survey 2026 for the Nordics. As usual, it started with a CSV file and some
+preprocessing. To communicate the results to the NordicRSE community, sharing
+code was not very helpful, and one notebook for the entire questionnaire would
+have become a wall of text and figures.
+So I created a [Quarto book](https://nordic-rse.org/rse-survey-2026/): an online
+book with chapters and sections, which can also be downloaded as a PDF. Each
+page represents one question and can have different sections in which the
+question is analysed according to different covariates (e.g., age groups,
+countries, or years).
+
+Implemented as a **computational workflow**, the book takes the data as input
+and provides the analysis as output, which is convenient for upcoming survey
+waves. The idea of such an analysis book resonated with other RSE communities
+as well. This was probably
+the moment when I thought it would be an interesting project to implement such a
+workflow in a reproducible and modular way, such that **RSE communities
+worldwide can use the same workflow for analysing their data**.
+
+## Why an analysis book next to the dashboard?
+
+[A question-by-question report currently means analysing the data on your own.]{.summary}
+
+The International RSE Survey already has a
+[dashboard](https://rse-survey.soton.ac.uk/superset/dashboard/RSE_survey/),
+which is a great tool for first impressions. You can filter by country and year
+and explore visualisations for topics that are grouped into descriptive
+categories. Sometimes, however, a question-by-question analysis of a
+specific set of questions is needed. At the moment, this means analysing the
+dataset on your own. This requires resources (time, personnel, and knowledge),
+which not every RSE community has. It also
+makes it difficult to keep the preprocessing transparent, because each analysis
+makes its own decisions about which data to remove and how to harmonise
+questions that changed between years.
+
+The goal is therefore to **integrate the analysis book with the dashboard**.
+In the best case, both tools live on one website and share one preprocessing
+pipeline, so you can start with the dashboard and generate an analysis book
+once you need a report for follow-up work.
+
+## What it is all about
+
+[A reproducible and modular workflow that allows for standardisation and
+effective use of resources.]{.summary}
+
+The core idea is a reproducible and modular workflow that turns the survey
+data into an analysis book.
+The benefits that I see most are standardisation and
+an effective use of resources. Standardisation means that every analysis is
+based on the same assumptions (preprocessing). An effective use of resources
+means that the default analysis, including the preprocessing, is already
+implemented. Further work is only needed when
+additional or custom analyses are desired.
+
+While my first attempt was rather exploratory and created with a specific case
+in mind, an analysis book that can be widely
+used across RSE communities needs to be built on much better design choices,
+with a modular workflow in mind. Figuring out the core modules will be part of
+the project, but I can already see some of them:
+
+| Module | What it does |
+| :-- | :-- |
+| Harmonisation across years | Questions are added, removed, or modified from wave to wave. For the final clean data set, they need to be made comparable, such that an analysis across years makes sense. |
+| Inclusion criteria | Defines which participants are not used in the final analysis (for example, because they have not finished the questionnaire). |
+| Free-text analysis | A separate pipeline that preprocesses the answers, produces themes, and allocates the responses to the themes. Local models seem to be a promising option for this step. |
+| Data pipeline | Builds a final clean data set from the previous years, with the possibility to easily extend it for future years. |
+
+Besides these modules, there are also some decisions to make:
+
+- *default analyses*: which analyses should the analysis book provide by default
+  (e.g., which grouping factors and which conditional analyses are of
+  interest)?
+- *default visualisations*: which visualisations should the analysis book provide
+  by default?
+- *integration with the
+  [dashboard](https://rse-survey.soton.ac.uk/superset/dashboard/RSE_survey/)*:
+  what should the integration look like, and how can we combine both tools
+  while keeping a clear distinction between their tasks?
+
+## The need for a community
+
+[To make the tool sustainable, I want to involve RSE communities in the design
+from the start.]{.summary}
+
+Developing a technical tool is only one aspect of the project. The other is
+**taking the community into account**, for:
+
+- *communication*: making people aware that we are developing such a tool,
+  what it is about, how to use it, and where to find more information.
+- *user-centred development*: the tool should serve the RSE community and not
+  the other way around, so I need to reach out to understand their needs.
+- *sustainability*: in the best case, the community contributes to the tool
+  and the tool simply improves over time, instead of depending on one single
+  developer.
+
+An important motivation for me is to
+build a tool *for* the RSE communities, and therefore I want to involve members
+of RSE communities in the design decisions and the planning as early as
+possible. It also means that I need to set aside a lot of time for useful
+documentation and training material. Once we have a working tool, I aim to
+run a user training in early 2028. And finally, to make this project
+sustainable, I will have to **look for people
+who would like to contribute** to developing and maintaining the tool.
+
+## Where to go from here
+
+[In early 2027, I start with integration talks with the dashboard team and a
+needs analysis with RSE communities.]{.summary}
+
+At the beginning of 2027, I would like to reach out to the people working on
+the RSE survey dashboard to discuss different **strategies for integrating the
+analysis book with the dashboard**. In parallel, I want to **organise a needs
+analysis** with members of various RSE communities to understand which
+features they would like to have in an analysis book. You can find my
+initial plan with milestones in the
+[roadmap](https://florence-bockting.github.io/resurvey/roadmap.html) on the
+project website.
+
+## Want to join?
+
+[I am looking for people who want to take part, in particular someone with
+experience in analysing free-text answers.]{.summary}
+
+**If you are interested in this project and would like to participate, please
+reach out to me!** You can find my contact details on the
+[project website](https://florence-bockting.github.io/resurvey/get-involved.html).
+I am also still **looking for someone who has experience with analysing free-text
+answers** using local models and would be interested in applying their knowledge
+to the RSE survey data.
+
+I will keep you updated about the progress of the project. Until then, I wish
+everyone a nice break and a happy start into the new year!

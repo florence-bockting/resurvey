@@ -582,3 +582,9 @@ main:has(.quarto-post) .coming-soon {
 main:has(.coming-soon) .listing-no-matching {
   display: none !important;
 }
+
+// Blog posts: one summary sentence below a section heading. Use [text]{.summary}.
+.summary {
+  color: var(--accent);
+  font-style: italic;
+}
