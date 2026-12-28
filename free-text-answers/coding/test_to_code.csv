@@ -1,0 +1,148 @@
+answer_id,row_id,answer,themes
+1,2026_8,Project management, project_management
+10,2026_27,Project management, project_management
+11,2026_29,Advanced Javascript , programming_laguages
+34,2026_87,Documentation writing / organization, writing; project_management
+39,2026_92,project management, project_management
+43,2026_101,Server and HPC administration, infrastructure
+74,2026_170,Testing, testing
+80,2026_189,Learn to use Gen AI tools to speed up coding and prototyping, ai_use
+88,2026_203,software design, software_design
+93,2026_211,Stakeholder Management Skills, communication
+110,2026_264,More Infra mainly, infrastructure
+124,2026_304,codebase design (taking principles like pure functions vs side-effects to the extreme), software_design
+134,2026_331,Project management, project_management
+137,2026_341,consultancy (determine the needs), communication
+141,2026_349,Project planning, project_management
+150,2026_363,architecture , software_design
+161,2026_387,Seeking collaborations, communication
+171,2026_412,Knowledge transfer of software paradigms, teaching
+181,2026_437,Testing, testing
+186,2026_445,better time management, self_organization
+189,2026_453,Rust, programming_languages
+204,2026_487,"Code testing (unit tests, continuous integration)", testing
+208,2026_501,HPC, hpc_performance
+213,2026_515,How to set up a server, infrastructure
+225,2026_544,Academic Writing, writing
+230,2026_552,Communication and planning,communication; project_management
+234,2026_570,More structured utilisation of LLM resources, ai_use
+235,2026_571,Automated and formal testing, testing
+242,2026_593,Cloud computing, infrastructure
+247,2026_616,Advanced CI/CD using templates, devops
+254,2026_629,Operating Systems Design, infrastructure
+261,2026_658,Design patterns, software_design
+264,2026_668,Talking about what I do in addition to actually doing it., communication
+270,2026_683,Lower-Level Programming, programming_languages
+275,2026_691,Sales, funding_business
+290,2026_724,Security skills for mobile applications, software_security; web_interface
+292,2026_731,"To get a ""real"" job I would probably have to learn to use an AI coding assistant", ai_use
+311,2026_779,UX / UI design, web_interface
+320,2026_811,"Self/small group Project Management (tools, architecture design, how delegate tasks)", project_management; self_organisation
+323,2026_817,Code testing, testing
+330,2026_840,machine learning, machine_learning
+332,2026_842,using AI to generate code, ai_use
+334,2026_857,Having more time,other
+347,2026_883,project/time management,project_management; self_organisation
+351,2026_892,GPU programming, hpc_performance
+352,2026_895,version control, devops
+369,2026_939,Test-driven development, testing
+376,2026_949,deeper knowledge of underlying infrastructure, infrastructure
+380,2026_956,Project management, project_management
+384,2026_969,Project Management, project_management
+385,2026_971,DevOps, devops
+395,2026_1000,Grant writing,funding_business
+428,2026_1092,Project and time management,project_management; self_organisation
+430,2026_1094,newest C++ features, programming_languages
+434,2026_1109,Use of AI tools, ai_use
+439,2026_1115,Binary fission, other
+441,2026_1119,Idk, no_content
+445,2026_1127,Software Architecture, software_design
+449,2026_1132,to be more proficient in testing, testing
+461,2026_1154,Metodologías para coordinar equipos de trabajo ya que creo que sería más fácil trabajar con otras personas en equipo, leadership
+468,2026_8,Software development lifecycle, software_design
+477,2026_27,Teaching software engineering, teaching
+478,2026_29,Advanced infrastructure as code: Helm charts and Ansible, infrastructure
+498,2026_87,Test writing, testing
+503,2026_92,documentation, documentation
+506,2026_101,IT security, software_security
+534,2026_170,Continuous integration, devops
+539,2026_189,"Packaging, containers, software distribuion", devops
+545,2026_203,consultancy, communication
+549,2026_211,Communication Skills, communication
+564,2026_264,Separating evironments and running tests with big data, testing
+577,2026_304,code optimisation (How do I know if the bottleneck can be improved? or when is it fast enough?), hpc_performance
+586,2026_331,Documentation management, documentation
+589,2026_341,kubernetes, devops
+593,2026_349,GPU Programming, hpc_performance
+602,2026_363,agentic coding, ai_use
+609,2026_387,Writing papers about my software,writing
+630,2026_453,Cloud-technologien, cloud_computing
+645,2026_487,"Outreach, community building", communication
+648,2026_501,ML/AI, machine_learning
+652,2026_515,Docker, devops
+662,2026_544,Business management, project_management
+667,2026_552,Atmospheric science basics, discipline_specific
+670,2026_570,Better utilisation of distributed compute and orchestration frameworks such as Ray and/or Dask , devops
+671,2026_571,Git pre-commit checks, devops
+675,2026_593,AI, ai_use
+680,2026_616,AI in RSE proficiency (we all stumble along as best as we can here), ai_use
+687,2026_629,Formale Methoden, other
+692,2026_658,Containerisation, devops
+717,2026_724,Native mobile app development for iOS, web_interface
+719,2026_731,R, programming_languages
+745,2026_811,Project Publishing  (when software is ready to publish and how to publish it properly), devops
+748,2026_817,Developing code documentation, documentation
+754,2026_840,data science, math_data_science
+769,2026_892,Collaborative software development, communication
+770,2026_895,web dev, web_interface
+787,2026_939,Project management, project_management
+794,2026_949,usage of AI, ai_use
+798,2026_956,Automation, devops
+801,2026_969,Rust, programming_languages
+802,2026_971,Project management, project_management
+810,2026_1000,Machine learning,machine_learning
+842,2026_1092,Agent based modelling on HPC infrastructure,hpc_performance
+844,2026_1094,better / more efficient communicaton skills, communication
+848,2026_1109,Proper (automated) testing, testing
+857,2026_1127,AI Agent Assisted Development, ai_use
+860,2026_1132,to improve my skills using coding agents, ai_use
+870,2026_1154,Cómo usar bien y de manera responsable herramientas de IA como Claude Code, ai_use
+874,2026_8,Mentoring, leadership
+883,2026_29,socio-technical systems thinking, software_design
+897,2026_87,Reaching / engaging users, communication
+901,2026_92,testing, testing
+903,2026_101,Test automation, testing
+924,2026_170,Ai-assisted code development, ai_use
+928,2026_189,Improve CI/CD knowledge, devops
+936,2026_211,Using efficiently AI tools and technologies, ai_use
+949,2026_264,Proficiency with Azure and Databricks, infrastructure
+957,2026_304,Testing beyond unit tests for big data, testing
+968,2026_349,Better parallelisation, hpc_performance
+976,2026_363,ui design , web_interface
+982,2026_387,Publicizing and promoting my software, funding_business
+997,2026_453,Projektmanagement, project_management
+1005,2026_487,Making software FAIR and reproducible, software_design
+1011,2026_515,Integrate AI in workflow, ai_use
+1016,2026_544,Law, legal
+1020,2026_552,Rust integration with Python, programming_languages
+1022,2026_570,Learning how to effectively use accelerators such as GPUs/TPUs, hpc_performance
+1023,2026_571,Rust, programming_languages
+1029,2026_616,Project Organisation, project_management
+1035,2026_629,Airworthiness Certification,other
+1039,2026_658,Systems architecture, software_design
+1057,2026_724,Continuous deployment , devops
+1059,2026_731,"Using a ""real"" database like Postgres", database
+1080,2026_811,Good coding practices in AI-assisted era., ai_use
+1083,2026_817,Handling large-scale projects, project_management
+1087,2026_840,program optimization, hpc_performance
+1099,2026_892,Open-source development practices, communication
+1100,2026_895,database: MongoDB, database
+1120,2026_956,Test harnesses, testing
+1123,2026_969,Workflows, devops
+1124,2026_971,Stakeholder management, communication
+1130,2026_1000,Software quality assessment, testing
+1158,2026_1092,Simulaton based inference, math_data_science
+1159,2026_1094,better / more efficient management skills, project_management
+1162,2026_1109,Better documentation skills, writing
+1170,2026_1127,Coordinating teams of RSEs, leadership
+1180,2026_1154,Licenciamiento y atribución, legal

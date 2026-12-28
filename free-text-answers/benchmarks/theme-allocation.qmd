@@ -1,0 +1,112 @@
+---
+title: "Benchmark: allocate answers to themes"
+subtitle: "Embedding similarity and a local LLM, compared with hand coding"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+jupyter: python3
+execute:
+  warning: false
+---
+
+This notebook compares two methods that allocate answers to the themes of the codebook. Both methods use the same cleaned answers and run on this computer.
+
+- **Embedding similarity:** each text gets its most similar theme, plus any theme that is almost as similar.
+- **Local LLM:** the model reads the codebook and returns a list of theme names.
+
+The reference is the hand coding of the test set in `coding/test_to_code.csv`. The functions are in `freetext.py`.
+
+```{python}
+import pandas as pd
+from IPython.display import Markdown, display
+from sklearn.metrics import classification_report, cohen_kappa_score
+from sklearn.preprocessing import MultiLabelBinarizer
+
+from freetext import (EMBEDDING_MODEL, LLM, SEED, THEMES, allocate_embedding, allocate_llm, clean,
+                      load_answers, load_hand_coding, per_answer, split_respondents, table)
+
+dev, test = split_respondents(load_answers())
+dev_parts, test_parts = clean(dev), clean(test)
+hand = load_hand_coding()
+assert set(hand.answer_id) == set(test.answer_id) and hand.themes.str.len().gt(0).all()
+
+def unique_texts(parts):
+    return sorted(parts[parts.has_content].text.unique())
+
+METHODS = {"Embedding": lambda texts, name: allocate_embedding(texts, name), "LLM": lambda texts, name: allocate_llm(texts)}
+print(f"Test set: {len(hand)} answers from {hand.row_id.nunique()} respondents")
+print({"embedding model": EMBEDDING_MODEL, "LLM": LLM})
+```
+
+## Overall result
+
+"Same themes" is the share of answers for which the method gives exactly the themes of the hand coding. Precision, recall, and F1 are micro averages over all themes.
+
+```{python}
+summary, reports = [], {}
+for name, allocate in METHODS.items():
+    texts = unique_texts(test_parts)
+    themes = allocate(texts, "test")
+    assert len(themes) == len(texts), f"{name}: allocations are missing. Start the server with `ollama serve`."
+    both = hand.merge(per_answer(test_parts, themes)[["answer_id", "themes"]], on="answer_id", suffixes=("_hand", "_auto"))
+    mlb = MultiLabelBinarizer(classes=THEMES)
+    truth, pred = mlb.fit_transform(both.themes_hand), mlb.transform(both.themes_auto)
+    report = pd.DataFrame(classification_report(truth, pred, target_names=THEMES, output_dict=True, zero_division=0)).T
+    micro = report.loc["micro avg"]
+    summary.append({"method": name, "precision": micro["precision"], "recall": micro["recall"], "F1": micro["f1-score"],
+                    "same themes": (truth == pred).all(axis=1).mean()})
+    report = report.loc[THEMES]
+    report["kappa"] = [cohen_kappa_score(truth[:, i], pred[:, i]) for i in range(len(THEMES))]
+    reports[name] = report
+table(pd.DataFrame(summary), floatfmt=".2f")
+```
+
+Read the scores with care:
+
+- One person coded the reference, with some help from an AI assistant. The LLM scores are probably too high.
+- A few labels were corrected after the first scores were known.
+- The test set is small. Many themes have five answers or fewer.
+- Do not use this test set to choose between more models. Use hand-coded development answers for that choice.
+
+## Result per theme
+
+"Support" is the number of answers with this theme in the hand coding.
+
+```{python}
+for name, report in reports.items():
+    display(Markdown(f"### {name}"))
+    table(report.reset_index(names="theme"), floatfmt=("", ".2f", ".2f", ".2f", ".0f", ".2f"))
+```
+
+## Where the methods disagree
+
+This part uses the development set. Both methods can be wrong together, so agreement does not prove quality.
+
+```{python}
+docs = unique_texts(dev_parts)
+a, b = allocate_embedding(docs, "plain"), allocate_llm(docs)
+cmp = pd.DataFrame([{"text": t, "embedding": a[t], "LLM": b[t]} for t in b])
+same = cmp.apply(lambda r: set(r.embedding) == set(r.LLM), axis=1)
+overlap = cmp.apply(lambda r: bool(set(r.embedding) & set(r.LLM)), axis=1)
+print(f"{len(cmp)} unique texts. Identical themes: {same.mean():.0%}. At least one shared theme: {overlap.mean():.0%}")
+print(f"Mean number of themes: embedding {cmp.embedding.str.len().mean():.2f}, LLM {cmp.LLM.str.len().mean():.2f}")
+show = cmp[~overlap].sample(20, random_state=SEED)
+table(show.assign(text=show.text.str.slice(0, 80), embedding=show.embedding.str.join(", "), LLM=show.LLM.str.join(", ")))
+```
+
+## Effect on the shares
+
+The table shows the share of respondents in the development set who name a theme at least once.
+
+```{python}
+def respondent_share(themes):
+    coded = per_answer(dev_parts, themes).explode("themes")
+    return 100 * coded.groupby("themes").row_id.nunique() / dev.row_id.nunique()
+
+share = pd.DataFrame({"LLM %": respondent_share(b), "embedding %": respondent_share(a)})
+table(share.reindex(THEMES).fillna(0).sort_values("LLM %", ascending=False).reset_index(names="theme"), floatfmt=".0f")
+```
+
+Data: [RSE Survey longitudinal dataset](https://doi.org/10.5281/zenodo.21258278), Software Sustainability Institute, CC BY 4.0.

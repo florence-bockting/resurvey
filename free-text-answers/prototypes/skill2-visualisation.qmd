@@ -1,0 +1,368 @@
+---
+title: "Visualising themes in free-text answers"
+subtitle: "International RSE Survey 2026, question on skills"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+    grid:
+      body-width: 1000px
+jupyter: python3
+execute:
+  warning: false
+---
+
+This notebook uses the results of `skill2-themes.qmd`. Run that notebook first.
+
+**Status: draft.** The figures show the development set only. The themes come from the draft codebook and the local LLM. One person hand-coded a test set of 60 respondents, and `benchmarks/theme-allocation.qmd` shows the scores. The figures try out techniques, and they are not findings.
+
+There are two kinds of groups in this notebook:
+
+- A **cluster** is a group of answers that the algorithm found. Each answer is in one cluster.
+- A **theme** is an entry in our codebook. An answer can have several themes.
+
+The first part uses the figures that [BERTopic](https://maartengr.github.io/BERTopic/getting_started/visualization/visualization.html) offers. They help us to check the clusters. The second part shows the themes, which BERTopic cannot do directly, because its figures expect one group per answer.
+
+```{python}
+import os
+os.environ.setdefault("OMP_NUM_THREADS", "4")
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+import textwrap
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+from bertopic import BERTopic
+from IPython.display import HTML, Markdown, display
+from plotly.offline import get_plotlyjs
+from plotly.subplots import make_subplots
+from transformers.utils import logging
+from umap import UMAP
+
+logging.disable_progress_bar()
+
+DATA = Path("data")
+BLUE, GREY, INK, INK2, GRID = "#257de0", "#d9d9d9", "#191919", "#666666", "#e7e7e7"
+BLUES = [[0, "#ffffff"], [0.01, "#cce3fd"], [0.35, "#6aabf1"], [0.7, "#2370cd"], [1, "#0e3d7e"]]
+
+# Store the plotly code only once. This keeps the HTML small.
+display(HTML(f"<script>{get_plotlyjs()}</script>"))
+
+def show(fig):
+    display(HTML(fig.to_html(full_html=False, include_plotlyjs=False, config={"displayModeBar": False})))
+
+results = pd.read_csv(DATA / "results_dev.csv", keep_default_na=False)
+answers = pd.read_csv(DATA / "clean_dev.csv", encoding="utf-8-sig", keep_default_na=False)
+embeddings = np.load(DATA / "embeddings_dev.npy")
+topic_model = BERTopic.load(str(DATA / "topic_model"))
+docs = results.text.tolist()
+assert len(docs) == len(embeddings) and (results.themes_llm != "").all(), "Run skill2-themes.qmd again"
+print(f"{len(docs)} unique texts, {answers.row_id.nunique()} respondents, {results.cluster.nunique() - 1} clusters")
+```
+
+# Clusters: figures from BERTopic
+
+## Map of the answers
+
+Each dot is one unique answer. Dots that are close together have a similar meaning. Move the pointer over a dot to read the answer. Click on a name in the legend to hide a cluster, and double-click to show only that cluster.
+
+The ten colours repeat, so use the name in the pointer box or the legend to tell clusters apart.
+
+Use this figure to find answers in the wrong cluster. The map squeezes 384 dimensions into two, so distances between far-away groups mean little.
+
+```{python}
+xy = UMAP(n_neighbors=10, n_components=2, min_dist=0.0, metric="cosine", random_state=1).fit_transform(embeddings)
+labels = {c: "Outliers" if c == -1 else ", ".join(w for w, _ in topic_model.get_topic(c)[:2])
+          for c in sorted(results.cluster.unique())}
+topic_model.set_topic_labels(labels)
+
+fig = topic_model.visualize_documents(docs, reduced_embeddings=xy, custom_labels=True,
+                                      hide_annotations=True, title="", width=1000, height=650)
+# Use SVG instead of WebGL, so that the map works in every browser
+fig = go.Figure([go.Scatter({k: v for k, v in t.to_plotly_json().items() if k != "type"}) for t in fig.data], fig.layout)
+fig.update_traces(marker_size=6)
+show(fig)
+```
+
+## The same map for print
+
+`visualize_document_datamap` puts the names next to the clusters. It is static, so it suits a report or a slide. Grey dots are outliers.
+
+```{python}
+fig = topic_model.visualize_document_datamap(docs, reduced_embeddings=xy, custom_labels=True, title="", width=950, height=720)
+plt.show()
+```
+
+## Which clusters can we merge?
+
+The tree joins the clusters that share the most words. Clusters that join far to the left are candidates for one theme.
+
+```{python}
+hierarchy = topic_model.hierarchical_topics(docs, use_ctfidf=True)
+show(topic_model.visualize_hierarchy(hierarchical_topics=hierarchy, custom_labels=True, title="", width=1000))
+```
+
+## How similar are the clusters?
+
+This figure compares the meaning of the clusters and not their words. Dark blocks away from the diagonal show clusters that overlap.
+
+```{python}
+n = results.cluster.nunique() - 1
+fig = topic_model.visualize_heatmap(n_clusters=min(10, n - 1), custom_labels=True, title="", width=1000, height=900)
+fig.update_coloraxes(colorscale=[c for _, c in BLUES[1:]])
+show(fig)
+```
+
+## Which words describe a cluster?
+
+The bars show the c-TF-IDF score: a high score means that the word is typical for this cluster and rare in the others. The figure shows the eight largest clusters. The horizontal axes differ between the panels.
+
+```{python}
+fig = topic_model.visualize_barchart(top_n_topics=8, n_words=5, custom_labels=True, title="", width=250, height=240)
+fig.update_traces(marker_color=BLUE)
+for axis in fig.select_xaxes():  # make room for the long words
+    left, right = axis.domain
+    axis.domain = (left + 0.3 * (right - left), right)
+fig.update_yaxes(tickfont_size=11)
+show(fig)
+```
+
+# Themes: figures for the codebook
+
+```{python}
+themes = results.assign(theme=results.themes_llm.str.split("; ")).explode("theme")
+coded = answers.merge(themes[["text", "theme", "cluster"]], left_on="clean", right_on="text", how="left")
+coded.loc[~coded.has_content.astype(str).eq("True"), "theme"] = "no_content"
+assert coded.theme.notna().all()
+N = answers.row_id.nunique()
+nice = lambda t: t.replace("_", " ")
+per_theme = coded.groupby("theme").row_id.nunique().sort_values()
+order = per_theme.index[::-1]
+content = [t for t in order if t not in ("other", "no_content")]
+```
+
+## How many respondents name each theme?
+
+A respondent counts once per theme. The shares add up to more than 100%, because one respondent can name several themes. Move the pointer over a bar to see frequent answers.
+
+```{python}
+top = coded.groupby("theme").clean.agg(lambda x: "<br>".join(x.value_counts().index[:5].str.slice(0, 60)))
+pct = 100 * per_theme / N
+fig = go.Figure(go.Bar(
+    x=pct, y=[nice(t) for t in per_theme.index], orientation="h", marker=dict(color=BLUE, cornerradius=4),
+    text=[f"{p:.0f}%" for p in pct], textposition="outside", textfont_color=INK2, cliponaxis=False,
+    customdata=np.column_stack([per_theme, top.reindex(per_theme.index)]),
+    hovertemplate="<b>%{y}</b><br>%{customdata[0]} respondents<br><br>Frequent answers:<br>%{customdata[1]}<extra></extra>",
+))
+fig.update_layout(width=900, height=620, template="plotly_white", bargap=0.3, font_color=INK,
+                  margin=dict(l=10, r=40, t=10, b=40),
+                  xaxis=dict(title=f"Share of respondents (n = {N})", ticksuffix="%", gridcolor=GRID),
+                  yaxis=dict(ticksuffix="  "))
+show(fig)
+```
+
+## What does each theme include?
+
+Each large box is a theme, and the boxes inside are its topics. A topic is the part of a cluster that belongs to the theme. Its name shows one or two of the most frequent answers. The size of a box is the number of answers.
+
+- Click on a theme to enlarge it.
+- Click on a topic to read its answers.
+- Click on the name at the top of the figure to go back one step.
+- Move the pointer over a small box to read its name.
+
+An answer with two themes is in both boxes. "Smaller topics" combines topics with fewer than three answers. "Without a topic" holds the answers that the algorithm left out of all clusters.
+
+```{python}
+MIN_TOPIC = 3  # smaller topics are combined
+
+inside = coded[coded.theme.isin(content)].copy()
+inside["cluster"] = inside.cluster.astype(int)
+n_topic = inside.groupby(["theme", "cluster"]).clean.transform("size")
+inside["topic"] = np.where(inside.cluster == -1, "none", np.where(n_topic < MIN_TOPIC, "small", inside.cluster.astype(str)))
+
+def topic_name(topic, texts):
+    if topic in ("none", "small"):
+        return {"none": "Without a topic", "small": "Smaller topics"}[topic]
+    ranked = sorted(texts.value_counts().items(), key=lambda x: (-x[1], len(x[0]), x[0]))  # equal counts: shortest first
+    names = [t if len(t) <= 40 else t[:39] + "…" for t, _ in ranked[:2]]
+    return "; ".join(names) if len("; ".join(names)) <= 32 else names[0]
+
+wrap = lambda t, width: "<br>".join(textwrap.wrap(t, width, break_long_words=False))
+nodes, topic_rows = [], []
+for theme, in_theme in inside.groupby("theme"):
+    nodes.append((theme, "", nice(theme), len(in_theme), "#eef3f9", f"{per_theme[theme]} respondents"))
+    for topic, in_topic in in_theme.groupby("topic"):
+        key, name = f"{theme}/{topic}", topic_name(topic, in_topic.clean)
+        words = "" if topic in ("none", "small") else f"Cluster: {labels[int(topic)]}"
+        nodes.append((key, theme, wrap(name, 14), len(in_topic), GREY if topic in ("none", "small") else "#a9cffa", words))
+        topic_rows.append({"theme": theme, "topic": name, "answers": len(in_topic), "last": topic in ("none", "small")})
+        for text, k in in_topic.clean.value_counts().items():
+            nodes.append((f"{key}/{text}", key, wrap(text, 30), k, "#ffffff", ""))
+nodes = pd.DataFrame(nodes, columns=["id", "parent", "label", "answers", "colour", "note"])
+
+fig = go.Figure(go.Treemap(
+    ids=nodes.id, parents=nodes.parent, labels=nodes.label, values=nodes.answers, branchvalues="total", maxdepth=2,
+    marker=dict(colors=nodes.colour, line=dict(width=1.5, color="#ffffff"), cornerradius=3, pad=dict(t=22, l=4, r=4, b=4)),
+    customdata=nodes.note, texttemplate="%{label}", textfont=dict(color=INK, size=12), root_color="#ffffff",
+    hovertemplate="<b>%{label}</b><br>Answers: %{value}<br>%{customdata}<extra></extra>",
+    pathbar=dict(visible=True, thickness=24), tiling=dict(pad=2)))
+fig.update_layout(width=1000, height=900, margin=dict(l=0, r=0, t=30, b=0), font_color=INK,
+                  uniformtext=dict(minsize=9, mode="hide"))
+show(fig)
+```
+
+The table gives the topics of each theme, with the number of answers in brackets.
+
+```{python}
+listed = pd.DataFrame(topic_rows).sort_values(["last", "answers"], ascending=[True, False])
+listed["entry"] = listed.topic + " (" + listed.answers.astype(str) + ")"
+listed = listed.groupby("theme").entry.agg(" · ".join).loc[content]
+Markdown(listed.rename(index=nice).rename("topics").reset_index().to_markdown(index=False))
+```
+
+## Where is each theme on the map?
+
+Each panel shows the same map, and one theme is blue. A compact blue group means that the answers of a theme are similar. Scattered dots show a broad theme, or answers with a wrong theme. An answer with two themes is blue in both panels.
+
+```{python}
+position = pd.DataFrame(xy, columns=["x", "y"]).assign(text=docs).set_index("text")
+cols = 5
+rows = int(np.ceil(len(order) / cols))
+fig, axes = plt.subplots(rows, cols, figsize=(9.8, 2.2 * rows), sharex=True, sharey=True)
+for ax in axes.flat:
+    ax.axis("off")
+for ax, t in zip(axes.flat, order):
+    own = position.loc[themes[themes.theme == t].text]
+    ax.scatter(position.x, position.y, s=3, color=GREY, linewidths=0)
+    ax.scatter(own.x, own.y, s=9, color=BLUE, linewidths=0)
+    ax.set_title(f"{nice(t)} ({len(own)})", fontsize=9, color=INK)
+plt.tight_layout()
+plt.show()
+```
+
+The number in brackets is the number of unique texts.
+
+## Which themes go together?
+
+The figure counts the respondents who name both themes, in one answer or in different answers. Common themes meet often by chance, so a dark cell does not prove a link.
+
+```{python}
+has = pd.crosstab(coded.row_id, coded.theme).gt(0).astype(int).reindex(columns=content, fill_value=0)
+both = has.T @ has
+low = both.where(np.tril(np.ones(both.shape, bool), -1)).iloc[1:, :-1]
+names_y, names_x = [nice(t) for t in low.index], [nice(t) for t in low.columns]
+fig = go.Figure(go.Heatmap(
+    z=low, x=names_x, y=names_y, colorscale=BLUES, zmin=0, xgap=2, ygap=2,
+    text=low.map(lambda v: "" if pd.isna(v) else f"{v:.0f}"), texttemplate="%{text}",
+    hovertemplate="%{y} and %{x}: %{z} respondents<extra></extra>", hoverongaps=False,
+    colorbar=dict(title="Respondents", thickness=12)))
+fig.update_layout(width=950, height=720, template="plotly_white", font_color=INK, margin=dict(l=10, r=10, t=10, b=10),
+                  xaxis=dict(showgrid=False, tickangle=-45), yaxis=dict(showgrid=False, autorange="reversed"))
+show(fig)
+```
+
+## Do the themes differ between countries?
+
+Each panel shows one country. The dot is the share of its respondents who name the theme. The line is the 95% Wilson interval. The grey mark is the share among all respondents in the development set.
+
+Only countries with at least `MIN_GROUP` respondents have a panel. The value 20 is provisional.
+
+Read this figure with care. The groups are small, so most intervals are wide. With many comparisons, some differences appear by chance. The intervals do not include errors in the coding.
+
+```{python}
+MIN_GROUP = 20
+Z = 1.96  # 95% interval
+
+people = answers.drop_duplicates("row_id").set_index("row_id").country
+sizes = people.value_counts()
+shown = sizes[sizes >= MIN_GROUP]
+print(f"{len(shown)} countries shown, with {shown.sum()} of {N} respondents. "
+      f"{len(sizes) - len(shown)} countries are too small to show.")
+
+counts = has.reindex(people.index, fill_value=0).groupby(people).sum().loc[shown.index].stack().rename("k").reset_index()
+counts.columns = ["country", "theme", "k"]
+counts["n"] = counts.country.map(shown)
+p = counts.k / counts.n
+middle = (p + Z**2 / (2 * counts.n)) / (1 + Z**2 / counts.n)
+half = Z / (1 + Z**2 / counts.n) * np.sqrt(p * (1 - p) / counts.n + Z**2 / (4 * counts.n**2))
+counts = counts.assign(share=100 * p, low=100 * (middle - half).clip(lower=0), high=100 * (middle + half).clip(upper=1))
+
+names = [nice(t) for t in content]
+fig = make_subplots(rows=2, cols=3, shared_xaxes=True, shared_yaxes=True, horizontal_spacing=0.03, vertical_spacing=0.07,
+                    subplot_titles=[f"{c} (n = {n})" for c, n in shown.items()])
+for i, c in enumerate(shown.index):
+    d, at = counts[counts.country == c].set_index("theme").loc[content], dict(row=i // 3 + 1, col=i % 3 + 1)
+    fig.add_trace(go.Scatter(
+        x=pct[content], y=names, mode="markers", name="All respondents", legendgroup="all", showlegend=i == 0,
+        marker=dict(symbol="line-ns", size=11, line=dict(width=2, color="#999999")), hoverinfo="skip"), **at)
+    fig.add_trace(go.Scatter(
+        x=d.share, y=names, mode="markers", name="Country, with 95% interval", legendgroup="country", showlegend=i == 0,
+        marker=dict(color=BLUE, size=8),
+        error_x=dict(type="data", symmetric=False, array=d.high - d.share, arrayminus=d.share - d.low, color=BLUE, thickness=1.5, width=0),
+        customdata=np.column_stack([d.k, d.n, d.low, d.high, pct[content]]),
+        hovertemplate=f"<b>%{{y}}</b>, {c}<br>%{{customdata[0]}} of %{{customdata[1]}} respondents: %{{x:.0f}}%"
+                      "<br>95% interval: %{customdata[2]:.0f}% to %{customdata[3]:.0f}%"
+                      "<br>All respondents: %{customdata[4]:.0f}%<extra></extra>"), **at)
+fig.update_xaxes(range=[0, counts.high.max() + 3], ticksuffix="%", gridcolor=GRID, zeroline=False)
+fig.update_yaxes(autorange="reversed", showgrid=False, ticksuffix="  ")
+fig.update_layout(width=1000, height=950, template="plotly_white", font_color=INK, margin=dict(l=10, r=10, t=70, b=40),
+                  legend=dict(orientation="h", x=0, y=1.04, yanchor="bottom"))
+show(fig)
+```
+
+The table gives the share of respondents in % for each country.
+
+```{python}
+wide = counts.pivot(index="theme", columns="country", values="share").loc[content, shown.index].round(0).astype(int)
+wide.insert(0, "all", pct[content].round(0).astype(int))
+wide.columns = [f"all (n = {N})"] + [f"{c} (n = {n})" for c, n in shown.items()]
+Markdown(wide.rename(index=nice).reset_index(names="theme").to_markdown(index=False))
+```
+
+## Do the clusters match the codebook?
+
+Each row is one cluster. The colour shows the share of its texts with a theme. A row with one dark cell fits the codebook well. A row with several medium cells is a cluster that mixes themes. A theme without a dark cell exists only in the codebook.
+
+```{python}
+share = pd.crosstab(themes.cluster, themes.theme).reindex(columns=list(order), fill_value=0)
+share = 100 * share.div(results.cluster.value_counts().sort_index(), axis=0)
+share = share.loc[sorted(share.index, key=lambda c: (c == -1, list(order).index(share.loc[c].idxmax()), -share.loc[c].max()))]
+size = results.cluster.value_counts()
+fig = go.Figure(go.Heatmap(
+    z=share, x=[nice(t) for t in share.columns], y=[f"{labels[c]} ({size[c]})" for c in share.index],
+    colorscale=BLUES, zmin=0, zmax=100, xgap=2, ygap=2,
+    hovertemplate="Cluster: %{y}<br>Theme: %{x}<br>%{z:.0f}% of the texts<extra></extra>",
+    colorbar=dict(title="% of texts", thickness=12)))
+fig.update_layout(width=1000, height=60 + 24 * len(share), template="plotly_white", font_color=INK, margin=dict(l=10, r=10, t=10, b=10),
+                  xaxis=dict(showgrid=False, tickangle=-45, side="top"), yaxis=dict(showgrid=False, autorange="reversed"))
+show(fig)
+```
+
+## Table
+
+The table gives the numbers behind the figures.
+
+```{python}
+Markdown(pd.DataFrame({
+    "theme": [nice(t) for t in order],
+    "respondents": per_theme[order].values,
+    "share %": pct[order].round(0).astype(int).values,
+    "unique texts": themes.groupby("theme").text.nunique().reindex(order, fill_value=0).values,
+    "frequent answers": top[order].str.split("<br>").str[:3].str.join("; ").values,
+}).to_markdown(index=False))
+```
+
+# Techniques we did not use
+
+| BERTopic figure | Reason |
+| :-- | :-- |
+| `visualize_topics_over_time` | We have one survey year. It becomes useful when we add earlier years. |
+| `visualize_topics_per_class` | It counts texts per cluster. We compare countries by respondents per theme instead. |
+| `visualize_distribution` | It shows several topics inside one long text. Our median answer has two words. |
+| `visualize_topics` and `visualize_term_rank` | The map and the word bars already answer these questions. |
+
+Data: [RSE Survey longitudinal dataset](https://doi.org/10.5281/zenodo.21258278), Software Sustainability Institute, CC BY 4.0.

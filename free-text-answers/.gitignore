@@ -1,0 +1,10 @@
+/.quarto/
+**/*.quarto_ipynb
+__pycache__/
+
+# Rendered notebooks: build them with quarto
+*.html
+*_files/
+
+# The root .gitignore excludes data/ and all CSV files. Track the finished hand coding.
+!coding/test_to_code.csv

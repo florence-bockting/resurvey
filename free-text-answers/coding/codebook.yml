@@ -1,0 +1,123 @@
+# DRAFT codebook for the 2026 question "What three skills would you like to acquire or improve?"
+# Written from the clusters of the development set. Florence reviews and changes it.
+# One answer can have several themes. Use "other" and "no_content" on their own.
+
+project_management:
+  definition: Planning, organising, and delivering projects.
+  include: project planning, agile and Scrum, estimation of effort, requirements, product management
+  exclude: own time management (self_organisation), leading people (leadership)
+  examples: [Project management, requirements engineering, milestone setting]
+
+leadership:
+  definition: Leading, managing, or developing other people and teams.
+  include: people management, mentoring, coaching, delegation, strategy, community building
+  exclude: teaching courses (teaching), planning projects (project_management)
+  examples: [Leadership, mentoring junior developers, team management]
+
+communication:
+  definition: Exchanging information with others, working together, and building relationships.
+  include: stakeholder communication, presenting, collaboration, professional networking, negotiation, languages
+  exclude: computer networks (infrastructure), written documentation (writing)
+  examples: [Communication, networking with other RSEs, collaboration]
+
+teaching:
+  definition: Teaching or training others.
+  include: pedagogy, course design, workshops
+  exclude: mentoring of individual colleagues (leadership)
+  examples: [Teaching, pedagogy, "how to teach effectively?"]
+
+self_organisation:
+  definition: Managing oneself, own time, and own career.
+  include: time management, prioritisation, confidence, self-promotion
+  exclude: planning of projects (project_management)
+  examples: [Time management, self-accountability, sell yourself better]
+
+funding_business:
+  definition: Obtaining money, and the business, financial, or legal side of the work.
+  include: grant writing, fundraising, marketing, accounting, licences, intellectual property
+  exclude: scientific or technical writing (writing)
+  examples: [Grant writing, marketing, accounting]
+
+writing:
+  definition: Producing written text about research or software.
+  include: documentation, technical writing, scientific papers, reports
+  exclude: grant writing (funding_business)
+  examples: [Documentation, technical writing, improve scientific writing skills]
+
+ai_use:
+  definition: Using AI tools to support one's own work.
+  include: agentic coding, AI assistants for programming, prompting, local LLMs as a development aid
+  exclude: building or training models (machine_learning)
+  examples: [Agentic coding, how to use AI effectively, coding with AI agents]
+
+machine_learning:
+  definition: Building, training, or understanding AI and machine learning models.
+  include: deep learning, neural networks, LLM internals, ML operations
+  exclude: use of AI as a tool (ai_use), general statistics (maths_data_science)
+  examples: [Machine learning, neural nets, deeper understanding of large language models]
+
+maths_data_science:
+  definition: Mathematics, statistics, and the analysis or management of data.
+  include: linear algebra, numerics, data analysis, FAIR data, data engineering, databases
+  exclude: machine learning models (machine_learning)
+  examples: [Data science, linear algebra, database design]
+
+programming_languages:
+  definition: Learning or improving a programming language or a library, or general coding ability.
+  include: Rust, C++, Python, Julia, packages of a language, "coding"
+  exclude: CUDA and other GPU programming (hpc_performance), web frameworks (web_interface)
+  examples: [Rust, always improving C++ skills, Python]
+
+software_design:
+  definition: Structuring software and following good engineering practice.
+  include: software architecture, design patterns, clean code, maintenance, sustainability, reproducibility, best practices
+  exclude: testing (testing), design of user interfaces (web_interface)
+  examples: [Software architecture, clean coding, software development best practices]
+
+testing:
+  definition: Checking that software is correct.
+  include: unit tests, test-driven development, test automation, quality control, formal verification
+  exclude: pipelines without a mention of tests (devops)
+  examples: [Testing, unit testing, test-driven development]
+
+devops:
+  definition: Tools and practices to version, build, package, and deploy software.
+  include: CI/CD, containers, Kubernetes, git, packaging, workflow managers
+  exclude: running servers or clouds (infrastructure)
+  examples: [CI/CD, containerization, version control]
+
+infrastructure:
+  definition: Running and securing computer systems.
+  include: cloud, system administration, Linux, computer networks, security
+  exclude: programming for clusters or GPUs (hpc_performance)
+  examples: [Cloud computing, cybersecurity, Linux]
+
+hpc_performance:
+  definition: Making software fast, or using parallel and specialised hardware.
+  include: HPC, GPU programming, parallelisation, profiling, optimisation, low-level hardware
+  exclude: cloud services (infrastructure)
+  examples: [GPU programming, HPC, performance optimization]
+
+web_interface:
+  definition: Building web applications and user interfaces.
+  include: frontend, backend, UI/UX, visualisation in the browser
+  exclude: command-line tools
+  examples: [Web development, UI/UX design, front-end development]
+
+domain_knowledge:
+  definition: Knowledge of a research field or of research methods.
+  include: physics, biology, research skills
+  exclude: mathematics and statistics (maths_data_science)
+  examples: [Physics, structural biology, better academic skills in regards to publishing papers]
+
+other:
+  definition: A real skill that fits no other theme, or an answer that is too vague.
+  include: vague answers
+  exclude: any answer that fits another theme
+  examples: [empathy, more time for practice]
+
+no_content:
+  definition: The answer names no skill.
+  include: none, don't know, punctuation
+  exclude: vague skills (other)
+  examples: [none, Idk]

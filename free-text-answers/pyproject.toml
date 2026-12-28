@@ -1,0 +1,25 @@
+[project]
+name = "free-text-answers"
+version = "0.0.1"
+description = "Prototype: themes in free-text answers of the International RSE Survey"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "bertopic[datamap]==0.17.4",
+    "sentence-transformers",
+    "pandas",
+    "scikit-learn",
+    "ollama",
+    "pydantic",
+    "jupyter",
+    "tabulate",
+    "torch",
+]
+
+# CPU build of torch: smaller download, no GPU driver needed
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

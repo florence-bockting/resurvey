@@ -1,0 +1,5 @@
+project:
+  execute-dir: project  # all paths in the notebooks start at free-text-answers/
+  render:
+    - prototypes/*.qmd
+    - benchmarks/*.qmd

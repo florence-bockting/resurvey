@@ -1,0 +1,255 @@
+---
+title: "Themes in free-text answers: a first workflow"
+subtitle: "International RSE Survey 2026, question on skills"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+jupyter: python3
+execute:
+  warning: false
+---
+
+This notebook tries out one workflow on one question:
+
+> What three skills would you like to acquire or improve to help your work as a Research Software Engineer / Research Software Developer? The skills can be technical and non-technical.
+
+The steps are: set aside a test set, clean the answers, find clusters, write a codebook, allocate the answers to themes, and check the result. Everything runs on this computer. No answer is sent to an external service.
+
+**Status: prototype.** The codebook in `coding/codebook.yml` is a draft. One person has hand-coded the test set.
+
+## Setup
+
+```{python}
+import re
+
+import numpy as np
+import pandas as pd
+from IPython.display import Markdown, display
+
+from freetext import (DATA, EMBEDDING_MODEL, LLM, QUESTION, SEED, THEMES, allocate_llm, clean, codebook,
+                      embed, embedding_model, load_answers, per_answer, split_respondents, table)
+```
+
+The functions for cleaning, embedding, and coding are in `freetext.py`, because the benchmarks use them too.
+
+## Data
+
+Each row is one answer. A respondent could give up to three answers, so we count themes per respondent and not per row.
+
+```{python}
+answers = load_answers()
+n_words = answers.answer.str.split().str.len()
+print(f"{len(answers)} answers from {answers.row_id.nunique()} respondents")
+print(f"Median length: {n_words.median():.0f} words, longest: {n_words.max()} words")
+```
+
+The file [`2026_tf.csv`](https://github.com/softwaresaved/RSE_survey_longitudinal/blob/main/2026/2026_tf.csv) has one row per respondent. The number in `row_id` is the row number in that file. We take only the country of work (`socio1_0`). The country does not influence the clusters or the themes. We use it later to compare groups.
+
+```{python}
+per_country = answers.groupby("country").row_id.nunique().sort_values(ascending=False)
+print(f"{len(per_country)} countries, {(per_country < 20).sum()} of them with fewer than 20 respondents")
+table(per_country.head(10).rename("respondents").reset_index())
+```
+
+## Set aside the test set
+
+We split by respondent, so that no person is in both sets. The test answers are not used for the clusters or the codebook.
+
+```{python}
+dev, test = split_respondents(answers)
+print(f"Development: {len(dev)} answers, {dev.row_id.nunique()} respondents")
+print(f"Test: {len(test)} answers, {test.row_id.nunique()} respondents")
+```
+
+## Clean the answers
+
+The cleaning is light, because the embedding model needs the original wording:
+
+- Answers without content are flagged, not deleted.
+- Short answers (at most six words) are split at "/". In a long sentence, "/" usually means "or", and a split leaves fragments.
+- Names such as "CI/CD", "AI/ML", and "C/C++" stay together. The rule: do not split when a side has three characters or fewer.
+- Other separators, such as commas, are not split. An answer can have several themes, so nothing is lost.
+
+- The text is changed to lower case, and extra spaces are removed. This merges duplicates such as "Rust" and "rust".
+
+Typos are not corrected.
+
+```{python}
+dev_parts, test_parts = clean(dev), clean(test)
+unique = dev_parts[dev_parts.has_content].text.value_counts()
+print(f"{(~dev_parts.has_content).sum()} answers without content")
+print(f"{len(dev_parts)} parts after the split, {len(unique)} unique texts")
+table(unique.head(10).rename("count").reset_index())
+```
+
+These are the answers that were split:
+
+```{python}
+s = dev_parts.groupby("answer_id").agg(answer=("answer", "first"), parts=("part", list))
+s = s[s.parts.str.len() > 1]
+print(f"{len(s)} answers were split")
+table(s.assign(parts=s.parts.str.join(" + ")).head(12))
+```
+
+The next cell writes `data/clean_dev.csv`, to check the rules by eye. The column `check` marks cases that the rules do not handle. Each run overwrites the file.
+
+```{python}
+CHECKS = {
+    "slash kept": r"/",
+    "list": r"[,;&]|\s\+\s|\s(?:and|und|et|y|e)\s",
+    "numbering or symbol at the start": r"^\s*(?:\d+[.)]|[#*\-•])",
+    "brackets": r"[()]",
+    "long (over 15 words)": r"^(?:\S+\s+){15,}\S+",
+    "very short (1-2 characters)": r"^.{1,2}$",
+}
+review = dev_parts.rename(columns={"answer": "original", "text": "clean"})
+review["was_split"] = review.duplicated("answer_id", keep=False)
+review["check"] = ["; ".join(k for k, rx in CHECKS.items() if re.search(rx, t)) for t in review.clean]
+review = review[["answer_id", "row_id", "country", "original", "clean", "was_split", "has_content", "check"]]
+review.to_csv(DATA / "clean_dev.csv", index=False, encoding="utf-8-sig")
+table(pd.DataFrame([{"check": k, "texts": review.check.str.contains(k, regex=False).sum()} for k in CHECKS]))
+```
+
+## Embed
+
+Each unique text becomes a vector. We compare two versions: the answer alone, and the answer together with the question. The second version helped in [Jiang et al. (2026)](https://arxiv.org/pdf/2605.23093). The model covers more than 50 languages, so we do not translate.
+
+```{python}
+docs = sorted(unique.index)
+emb = {
+    "answer only": embed(docs, "plain"),
+    "with question": embed([f"Question: {QUESTION} Answer: {d}" for d in docs], "context"),
+}
+```
+
+## Find clusters
+
+HDBSCAN leaves unclear answers out as outliers. K-means puts every answer in a cluster. We compare the number of clusters, the share of outliers, and the stability. Stability is the mean adjusted Rand index between three random seeds: 1 means the same clusters each time.
+
+```{python}
+from hdbscan import HDBSCAN
+from sklearn.cluster import KMeans
+from sklearn.metrics import adjusted_rand_score
+from umap import UMAP
+
+def reduce(x, seed):
+    return UMAP(n_neighbors=15, n_components=5, min_dist=0.0, metric="cosine",
+                random_state=seed).fit_transform(x)
+
+METHODS = {
+    "HDBSCAN, size 10, samples 3": lambda s: HDBSCAN(min_cluster_size=10, min_samples=3),
+    "HDBSCAN, size 15, samples 5": lambda s: HDBSCAN(min_cluster_size=15, min_samples=5),
+    "k-means, 20": lambda s: KMeans(20, n_init=10, random_state=s),
+    "k-means, 30": lambda s: KMeans(30, n_init=10, random_state=s),
+}
+
+rows = []
+for version, x in emb.items():
+    reduced = {s: reduce(x, s) for s in (1, 2, 3)}
+    for name, make in METHODS.items():
+        labels = [make(s).fit_predict(r) for s, r in reduced.items()]
+        rows.append({
+            "text": version, "method": name,
+            "clusters": np.mean([len(set(l) - {-1}) for l in labels]),
+            "outliers %": 100 * np.mean([(l == -1).mean() for l in labels]),
+            "largest": np.mean([np.bincount(l[l >= 0]).max() for l in labels]),
+            "stability": np.mean([adjusted_rand_score(labels[a], labels[b])
+                                  for a, b in ((0, 1), (0, 2), (1, 2))]),
+        })
+table(pd.DataFrame(rows), floatfmt=("", "", ".0f", ".0f", ".0f", ".2f"))
+```
+
+These numbers do not say which clusters are meaningful. That needs reading.
+
+## Read the clusters
+
+BERTopic combines the steps and adds keywords for each cluster. The stop words are removed only here, after the clustering.
+
+```{python}
+from bertopic import BERTopic
+from sklearn.feature_extraction.text import CountVectorizer, ENGLISH_STOP_WORDS
+
+STOP = sorted(ENGLISH_STOP_WORDS | set("und der die das von mit für de la el en y et les des skills".split()))
+topic_model = BERTopic(
+    embedding_model=embedding_model(),
+    umap_model=UMAP(n_neighbors=15, n_components=5, min_dist=0.0, metric="cosine", random_state=1),
+    hdbscan_model=HDBSCAN(min_cluster_size=10, min_samples=3, prediction_data=True),
+    vectorizer_model=CountVectorizer(stop_words=STOP, ngram_range=(1, 2)),
+)
+topics, _ = topic_model.fit_transform(docs, emb["answer only"])
+
+clusters = pd.DataFrame({"text": docs, "cluster": topics})
+def describe(g):
+    sample = g.text.sample(min(len(g), 6), random_state=SEED).str.slice(0, 60)
+    return pd.Series({"texts": len(g), "examples": "; ".join(sample)})
+overview = clusters.groupby("cluster")[["text"]].apply(describe).reset_index()
+overview.insert(2, "keywords", [", ".join(w for w, _ in topic_model.get_topic(c)[:4]) for c in overview.cluster])
+table(overview)
+```
+
+Cluster -1 holds the outliers.
+
+## Codebook
+
+A cluster is a suggestion, and a theme is our decision. The codebook merges clusters that share a meaning and separates clusters that mix meanings.
+
+```{python}
+table(pd.DataFrame([
+    {"theme": k, "definition": v["definition"], "excludes": v["exclude"]} for k, v in codebook.items()
+]))
+```
+
+## Allocate answers to themes
+
+An answer can have several themes. A local LLM reads the codebook and returns a list of theme names. A JSON schema allows only names from the codebook. Each reply is saved, so a second run reads the replies from disk.
+
+Start the server first with `ollama serve`. Without the server, the notebook uses only saved replies.
+
+We also tested embedding similarity for this step. The LLM agreed better with the hand coding. The comparison is in `benchmarks/theme-allocation.qmd`.
+
+```{python}
+themes = allocate_llm(docs)
+print(f"{len(themes)} of {len(docs)} unique development texts have an LLM allocation")
+```
+
+## Result per respondent
+
+The table shows the share of respondents who name a theme at least once. The shares add up to more than 100%. This is a preview from the development set.
+
+```{python}
+coded = per_answer(dev_parts, themes).explode("themes")
+share = 100 * coded.groupby("themes").row_id.nunique() / dev.row_id.nunique()
+share = share.reindex(THEMES).fillna(0).sort_values(ascending=False)
+table(share.rename_axis("theme").rename("respondents %").reset_index(), floatfmt=".0f")
+```
+
+## Save the results
+
+The notebook `skill2-visualisation.qmd` reads these files.
+
+```{python}
+results = clusters.assign(
+    themes_llm=["; ".join(themes.get(t, [])) for t in clusters.text],
+)
+results.to_csv(DATA / "results_dev.csv", index=False)
+topic_model.save(DATA / "topic_model", serialization="safetensors", save_ctfidf=True,
+                 save_embedding_model=f"sentence-transformers/{EMBEDDING_MODEL}")
+np.save(DATA / "embeddings_dev.npy", emb["answer only"])  # same order as results_dev.csv
+```
+
+## Check against hand coding
+
+The test set is hand-coded in `coding/test_to_code.csv`. The scores are in `benchmarks/theme-allocation.qmd`.
+
+## Versions
+
+```{python}
+#| code-fold: true
+from importlib.metadata import version
+print({p: version(p) for p in ("bertopic", "sentence-transformers", "umap-learn", "hdbscan", "scikit-learn", "ollama")})
+print({"embedding model": EMBEDDING_MODEL, "LLM": LLM, "seed": SEED})
+```
+
+Data: [RSE Survey longitudinal dataset](https://doi.org/10.5281/zenodo.21258278), Software Sustainability Institute, CC BY 4.0.
