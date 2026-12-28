@@ -17,6 +17,7 @@ Website: https://florence-bockting.github.io/resurvey/
 | :-- | :-- |
 | `site/` | Project website (Quarto) |
 | `project-management/` | Software management plan and data rules |
+| `free-text-answers/` | Method to find themes in free-text answers (prototypes and benchmarks) |
 
 The code for the report is not in this repository. The current prototype is in
 [nordic-rse/rse-survey-2026#15](https://github.com/nordic-rse/rse-survey-2026/pull/15).
